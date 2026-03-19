@@ -1,0 +1,88 @@
+section.references { 
+    @extend %bg-color-white-100;
+    
+    &::before {
+        @extend .sticker;
+        @extend %bg-shine-black-700;
+
+        content: "";
+        display: none;
+    }
+    &:nth-child(2n) {
+        // @extend %bg-shine-white-700;
+    }
+    .frame {
+        text-align: center;
+
+        h2 {
+            // @extend %color-black-100;
+            @extend %color-black-500;
+            &::before {
+                @extend %bg-color-brand-primary;
+                left: calc(50% - 10px);
+            }
+        }
+
+        #reference-content {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            p.text {
+                @extend %font-size-heading-three;
+                @extend %color-white-500;
+
+                font-family: courier;
+                font-style: italic;
+            }
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            p.text {
+                @extend %font-size-heading-three;
+
+                font-family: courier;
+                font-style: italic;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+
+            border: 0;
+
+            button.reference-card {
+                @include screen-desktop {
+                    margin-right: $headerHeightDesktopEight;
+                    padding: $headerHeightDesktopEight;
+                }
+                @include screen-tablet {
+                    margin-right: $headerHeightTabletEight;
+                    padding: $headerHeightTabletEight;
+                }
+                @include screen-mobile {
+                    margin-right: $headerHeightMobileEight;
+                    padding: $headerHeightMobileEight;
+                }
+
+                background: transparent;
+                border-width:1px;
+                border-style: solid;
+                @extend %border-color-black-100;
+                @extend %color-black-100;
+
+                &.active {
+                    @extend %color-brand-tertiary;
+                    @extend %bg-color-black-100;
+                }
+            }
+        }
+    }
+}

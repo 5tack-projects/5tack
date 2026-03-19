@@ -1,0 +1,387 @@
+%header-height {
+    @include screen-mobile {
+        height: $headerHeightMobile;
+    }
+    @include screen-tablet {
+        height: $headerHeightTablet;
+    }
+    @include screen-desktop {
+        height: $headerHeightDesktop;
+    }
+}
+
+%header-height-half {
+    @include screen-mobile {
+        height: $headerHeightMobileHalf;
+    }
+    @include screen-tablet {
+        height: $headerHeightTabletHalf;
+    }
+    @include screen-desktop {
+        height: $headerHeightDesktopHalf;
+    }
+}
+
+%header-height-double {
+    @include screen-mobile {
+        height: $headerHeightMobileDouble;
+    }
+    @include screen-tablet {
+        height: $headerHeightTabletDouble;
+    }
+    @include screen-desktop {
+        height: $headerHeightDesktopDouble;
+    }
+}
+
+%width-frame-half {
+    @include screen-mobile {
+        width: $headerHeightMobileHalf;
+    }
+    @include screen-tablet {
+        width: $headerHeightTabletHalf;
+    }
+    @include screen-desktop {
+        width: $headerHeightDesktopHalf;
+    }
+}
+
+%margin-frame {
+    @include screen-mobile {
+        margin: $headerHeightMobile;
+    }
+    @include screen-tablet {
+        margin: $headerHeightTablet;
+    }
+    @include screen-desktop {
+        margin: $headerHeightDesktop;
+    }
+}
+
+%margin-frame-half {
+    @include screen-mobile {
+        margin: $headerHeightMobileHalf;
+    }
+    @include screen-tablet {
+        margin: $headerHeightTabletHalf;
+    }
+    @include screen-desktop {
+        margin: $headerHeightDesktopHalf;
+    }
+}
+
+%margin-frame-quarter {
+    @include screen-mobile {
+        margin: $headerHeightMobileQuarter;
+    }
+    @include screen-tablet {
+        margin: $headerHeightTabletQuarter;
+    }
+    @include screen-desktop {
+        margin: $headerHeightDesktopQuarter;
+    }
+}
+
+%margin-frame-eight {
+    @include screen-mobile {
+        margin: $headerHeightMobileEight;
+    }
+    @include screen-tablet {
+        margin: $headerHeightTabletEight;
+    }
+    @include screen-desktop {
+        margin: $headerHeightDesktopEight;
+    }
+}
+
+%padding-frame {
+    @include screen-mobile {
+        padding: $headerHeightMobile;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTablet;
+    }
+    @include screen-desktop {
+        padding: $headerHeightDesktop;
+    }
+}
+
+%padding-frame-half {
+    @include screen-mobile {
+        padding: $headerHeightMobileHalf;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTabletHalf;
+    }
+    @include screen-desktop {
+        padding: $headerHeightDesktopHalf;
+    }
+}
+
+%padding-frame-quarter {
+    @include screen-mobile {
+        padding: $headerHeightMobileQuarter;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTabletQuarter;
+    }
+    @include screen-desktop {
+        padding: $headerHeightDesktopQuarter;
+    }
+}
+
+%padding-frame-eight {
+    @include screen-mobile {
+        padding: $headerHeightMobileEight;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTabletEight;
+    }
+    @include screen-desktop {
+        padding: $headerHeightDesktopEight;
+    }
+}
+
+%margin-top-frame-quarter {
+    @include screen-mobile {
+        margin-top: $headerHeightMobileQuarter;
+    }
+    @include screen-tablet {
+        margin-top: $headerHeightTabletQuarter;
+    }
+    @include screen-desktop {
+        margin-top: $headerHeightDesktopQuarter;
+    }
+}
+
+%margin-left-frame-half {
+    @include screen-mobile {
+        margin-left: $headerHeightMobileHalf;
+    }
+    @include screen-tablet {
+        margin-left: $headerHeightTabletHalf;
+    }
+    @include screen-desktop {
+        margin-left: $headerHeightDesktopHalf;
+    }
+}
+
+%margin-left-frame-quarter {
+    @include screen-mobile {
+        margin-left: $headerHeightMobileQuarter;
+    }
+    @include screen-tablet {
+        margin-left: $headerHeightTabletQuarter;
+    }
+    @include screen-desktop {
+        margin-left: $headerHeightDesktopQuarter;
+    }
+}
+
+%full-height {
+    @include screen-desktop {
+        height: calc(100vh - $headerHeightDesktop);
+    }
+    @include screen-tablet {
+        height: calc(100vh - $headerHeightTablet);
+    }
+    @include screen-mobile {
+        height: calc(100vh - $headerHeightMobile);
+    }
+}
+
+%full-height-scroll {
+    // @include screen-desktop {
+    //     height: calc(100vh - $headerHeightDesktopDouble);
+    // }
+    // @include screen-tablet {
+    //     height: calc(100vh - $headerHeightTabletDouble);
+    // }
+    // @include screen-mobile {
+    //     height: calc(100vh - $headerHeightMobileDouble);
+    // }
+    @include screen-desktop {
+        height: calc(100vh - #{$headerHeightDesktopDouble});
+    }
+    @include screen-tablet {
+        height: calc(100vh - #{$headerHeightTabletDouble});
+    }
+    @include screen-mobile {
+        height: calc(100vh - #{$headerHeightMobileDouble});
+    }
+}
+
+%gap {
+    @include screen-desktop {
+        gap: $headerHeightDesktopQuarter;
+    }
+    @include screen-tablet {
+        gap: $headerHeightTabletQuarter;
+    }
+    @include screen-mobile {
+        gap: $headerHeightMobileQuarter;
+    }
+}
+
+%gap-eight {
+    @include screen-desktop {
+        gap: $headerHeightDesktopEight;
+    }
+    @include screen-tablet {
+        gap: $headerHeightTabletEight;
+    }
+    @include screen-mobile {
+        gap: $headerHeightMobileEight;
+    }
+}
+
+// Ratio's
+%ratio-square {
+    aspect-ratio: 1;
+}
+
+%ratio-A-portrait {
+    aspect-ratio: 210 / 290;
+}
+
+%ratio-A-landscape {
+    aspect-ratio: 290 / 210;
+}
+
+// OLD 
+$point-system:
+    "1" 4,
+    "2" 8,
+    "3" 12,
+    "4" 16,
+    "5" 20,
+    "6" 24,
+    "7" 28,
+    "8" 32, 
+    "9" 36,
+    "10" 40,
+;
+
+@each $system-number, $system-amount in $point-system  {
+    // Padding
+    %ps-padding-top-#{$system-number} {
+        padding-top: #{$system-amount}px;
+    }
+    %ps-padding-right-#{$system-number} {
+        padding-right: #{$system-amount}px;
+    }
+    %ps-padding-bottom-#{$system-number} {
+        padding-bottom: #{$system-amount}px;
+    }
+    %ps-padding-left-#{$system-number} {
+        padding-left: #{$system-amount}px;
+    }
+    %ps-padding-top-bottom-#{$system-number} {
+        padding-top: #{$system-amount}px;
+        padding-bottom: #{$system-amount}px;
+    }
+    %ps-padding-left-right-#{$system-number} {
+        padding-left: #{$system-amount}px;
+        padding-right: #{$system-amount}px;
+    }
+
+    // Margin
+    %ps-margin-top-#{$system-number} {
+        margin-top: #{$system-amount}px;
+    }
+    %ps-margin-right-#{$system-number} {
+        margin-right: #{$system-amount}px;
+    }
+    %ps-margin-bottom-#{$system-number} {
+        margin-bottom: #{$system-amount}px;
+    }
+    %ps-margin-left-#{$system-number} {
+        margin-left: #{$system-amount}px;
+    }
+    %ps-margin-top-bottom-#{$system-number} {
+        margin-top: #{$system-amount}px;
+        margin-bottom: #{$system-amount}px;
+    }
+    %ps-margin-left-right-#{$system-number} {
+        margin-left: #{$system-amount}px;
+        margin-right: #{$system-amount}px;
+    }
+}
+
+// Very old 
+$offset:   
+('frame', 20px),
+('4', 4px),
+('8', 8px),
+('12', 12px),
+('16', 16px),
+('20', 20px),
+('24', 24px),
+('28', 28px),
+('32', 32px),
+('36', 36px),
+('40', 40px)
+;
+
+@each $name, $amount in $offset  {
+
+    .padding-#{$name} {
+        padding: #{$amount};
+    }
+
+    .padding-top-bottom-#{$name} {
+        padding-top: #{$amount};
+        padding-bottom: #{$amount};
+    }
+
+    .padding-left-right-#{$name} {
+        padding-left: #{$amount};
+        padding-right: #{$amount};
+    }
+
+    .padding-top-#{$name} {
+        padding-top: #{$amount};
+    }
+
+    .padding-right-#{$name} {
+        padding-right: #{$amount};
+    }
+
+    .padding-bottom-#{$name} {
+        padding-bottom: #{$amount};
+    }
+
+    .padding-left-#{$name} {
+        padding-left: #{$amount};
+    }
+
+    .margin-#{$name} {
+        margin: #{$amount};
+    }
+
+    .margin-top-bottom-#{$name} {
+        margin-top: #{$amount};
+        margin-bottom: #{$amount};
+    }
+
+    .margin-left-right-#{$name} {
+        margin-left: #{$amount};
+        margin-right: #{$amount};
+    }
+
+    .margin-top-#{$name} {
+        margin-top: #{$amount};
+    }
+
+    .margin-right-#{$name} {
+        margin-right: #{$amount};
+    }
+
+    .margin-bottom-#{$name} {
+        margin-bottom: #{$amount};
+    }
+
+    .margin-left-#{$name} {
+        margin-left: #{$amount};
+    }
+}

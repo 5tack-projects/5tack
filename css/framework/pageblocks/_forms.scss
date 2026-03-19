@@ -1,0 +1,59 @@
+section.form,
+section:nth-child(2n).form {
+    @extend %bg-color-gray-100;
+}
+
+section.form {
+    .frame {
+        form {
+            @extend %bg-color-white-700;
+
+            @include screen-desktop {
+                padding: $headerHeightDesktopHalf;
+            }
+            @include screen-tablet {
+                padding: $headerHeightTabletHalf;
+            }
+            @include screen-mobile {
+                padding: $headerHeightMobileHalf;
+            }
+
+            .block-full {
+                display: flex;
+                flex-direction: column;
+                @include screen-desktop {
+                    gap: $headerHeightDesktopEight;
+                }
+                @include screen-tablet {
+                    gap: $headerHeightTabletEight;
+                }
+                @include screen-mobile {
+                    gap: $headerHeightMobileEight;
+                }  
+
+                &.buttons {
+                    align-items: flex-end;
+                }
+            }
+        }
+    }
+
+    &.login {
+        @include screen-desktop {
+            margin-top: -$headerHeightDesktop;
+        }
+        @include screen-tablet {
+            margin-top: -$headerHeightTablet;
+        }
+        @include screen-mobile {
+            margin-top: -$headerHeightMobile;
+        }
+        // @extend %full-height;
+        height: 100vh;
+        padding: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}

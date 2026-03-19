@@ -1,0 +1,159 @@
+
+// Font Families
+@mixin fonts-styling {
+    h1, h2, h3, h4, h5, h6 {
+        font-family: $font-family-heading;
+    }
+
+    p,
+    ul,
+    ul li,
+    a,
+    span,
+    input,
+    select,
+    button,
+    table,
+    label {
+        font-family: $font-family-text;
+    }
+
+    @each $name, $amount in $font-sizes  {
+        %font-size-#{$name} {
+            font-size: #{$amount};
+        }
+    
+        // Fase out
+        .font-size-#{$name} {
+            font-size: #{$amount};
+        }
+    }
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    @include screen-desktop {
+        margin-bottom: $headerHeightDesktopQuarter;
+        padding-bottom: $headerHeightDesktopEight;
+    }
+    @include screen-tablet {
+        margin-bottom: $headerHeightTabletQuarter;
+        padding-bottom: $headerHeightTabletEight;
+    }
+    @include screen-mobile {
+        margin-bottom: $headerHeightMobileQuarter;
+        padding-bottom: $headerHeightMobileEight;
+    }
+    // @extend %color-brand-primary;
+
+    position: relative;
+
+    text-transform: uppercase;
+    font-weight: 500;
+    // font-family: $font-family-heading;
+
+
+    &::before {
+        @extend %bg-color-brand-primary;
+        @include screen-desktop {
+            width: $headerHeightDesktopQuarter;
+        }
+        @include screen-tablet {
+            width: $headerHeightTabletQuarter;
+        }
+        @include screen-mobile {
+            width: $headerHeightMobileQuarter;
+        }
+        height: 1px;
+
+        position: absolute;
+        bottom: 0;
+        left: 0;
+
+        content: "";
+    }
+}
+
+h1 {
+    @extend %font-size-heading-one; 
+}
+
+h2 {
+    @extend %font-size-heading-two;
+}
+
+h3 {
+    @extend %font-size-heading-three;
+}
+
+h4, h5, h6 {
+    @extend %font-size-heading-four;
+}
+
+p {
+    margin: 0;
+
+    @extend %color-gray-900;
+
+    @include screen-desktop {
+        margin-bottom: $headerHeightDesktopQuarter;
+    }
+    @include screen-tablet {
+        margin-bottom: $headerHeightTabletQuarter;
+    }
+    @include screen-mobile {
+        margin-bottom: $headerHeightMobileQuarter;
+    }
+}
+
+p,
+ul,
+ul li,
+a,
+input,
+select,
+button,
+table,
+label {
+    @extend %font-size-normal;
+    // font-family: $font-family-text;
+}
+
+.count {
+    @extend %font-size-small;
+}
+
+.error {
+    color: red;
+}
+
+.intro-title {
+    @extend %color-brand-primary;
+    @extend %font-size-small;
+    
+    text-transform: uppercase;
+}
+
+.label{
+    @extend %color-white-100;
+    @extend %bg-color-brand-primary;
+
+    @extend %padding-frame-eight;
+}
+
+.count {
+    // @extend %padding-frame-eight;
+    padding:  5px;
+    @extend %color-gray-100;
+    @extend %bg-color-gray-900;
+}
+
+%text-inner-shadow {
+    text-shadow: 1px 1px white, -1px -1px #444;
+}
+
+%fa {
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    content: "\f061";
+}

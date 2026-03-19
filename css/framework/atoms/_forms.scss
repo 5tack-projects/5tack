@@ -1,0 +1,256 @@
+form {
+    margin-bottom: 0;
+    // padding: 20px;
+    font-family: inherit;
+    font-size: inherit;
+
+    display: flex;
+    flex-direction: column;
+    @extend %gap;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        @extend %gap-eight;
+
+        // @extend %color-gray-500;
+        @extend %font-size-small;
+        font-weight: bold;
+    }
+
+    button {
+        margin-left: auto;
+
+        &.primary {
+            width: 100%;
+        }
+
+        &.sub {
+            @extend %font-size-small;
+        }
+    }
+
+    .block-full {
+        &.buttons {
+            justify-content: flex-end;
+        }
+    }
+
+    .container {
+        &.errors {
+            display: flex;
+            flex-direction: column;
+
+            @extend %gap;
+        }
+    }
+}
+
+input,
+select,
+textarea {
+    // @extend .padding-12;
+    @include screen-mobile {
+        // margin-bottom: $headerHeightMobileEight;
+        padding: $headerHeightMobileEight;
+    }
+    @include screen-tablet {
+        // margin-bottom: $headerHeightTabletEight;
+        padding: $headerHeightTabletEight;
+    }
+    @include screen-desktop {
+        // margin-bottom: $headerHeightDesktopEight;
+        padding: $headerHeightDesktopEight;
+    }
+
+    width: 100%;
+
+    font-family: inherit;
+    font-size: inherit;
+
+    // background-color: transparent;
+    @extend %bg-color-gray-100;
+    border: 0px #c1c1c1 solid;
+
+    &::placeholder {
+        @extend %color-gray-500;
+    }
+
+    &:last-of-type {
+        margin-bottom: 0;
+    }
+
+    &.highlight {
+        display: none;
+    }
+}
+
+textarea {
+    aspect-ratio: 4 / 1;
+}
+
+input#subject {
+    display: none;
+}
+
+.login {
+    @include screen-mobile {
+        padding: 0 $headerHeightMobile;
+    }
+}
+
+.form-container {
+    @extend %bg-color-white-700;
+    width: 420px;
+
+    @include screen-mobile {
+        width: 90vw;
+    }
+
+    height: auto;
+
+    justify-self: center;
+    align-self: center;
+
+    // background-color:gray;
+
+    form {
+        @extend .grid-container;
+        @extend .grid-2-2-2;
+
+        @include screen-mobile {
+            padding: $headerHeightMobileHalf;
+        }
+        @include screen-tablet {
+            padding: $headerHeightTabletHalf;
+        }
+        @include screen-desktop {
+            padding: $headerHeightDesktopHalf;
+        }
+
+        display: flex;
+        flex-direction: column;
+
+        input, 
+        button,
+        select,
+        .btn {
+            @extend %color-gray-500;
+            @extend %border-color-gray-500;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        input,
+        button {
+            grid-column: span 2;
+        }
+
+        input {
+            position: relative;
+
+            &::after {
+                @extend .sticker;
+                @extend %login-form-icon;
+            }
+        }
+
+        // .btn {
+        //     margin-right: 0;;
+        //     border-color: white;
+        // }
+
+        button {
+            &.btn.primary {
+                @extend %bg-color-gray-900;
+
+                justify-content: center;
+
+                &::after {
+                    margin-left: unset;
+                }
+
+                &:hover {
+                    @extend %color-gray-900;
+                }
+            }
+
+            &.cta {
+                justify-content: center;
+
+                &::after {
+                    margin-left: 0;
+                }
+            }
+        }
+
+        a.btn.sub {
+            @extend %color-gray-300;
+            @extend %border-color-gray-300;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
+
+%login-form-icon {
+    font-family: "FontAwesome";
+    content: "\f105";
+}
+
+.checkboxes {
+    width: 100%;
+    padding: 0;
+
+    display: flex;
+    flex-direction: row;
+    @extend %gap; 
+
+    span {
+        width: auto;
+
+        display: flex;
+        @extend %gap-eight; 
+
+        input[type="checkbox"] {
+            width: auto!important;
+        }
+    }
+}
+
+.flex-table {
+    width: 100%;
+    
+    display: flex;
+    flex-direction: row;
+
+    .full {
+        width: 100%;
+    }
+
+    &.finance {
+        @extend %gap;
+
+        .finance-content,
+        .finance-amount,
+        .finance-tax,
+        .finance-total {
+            display: flex;
+            @extend %gap-eight;
+
+            white-space: nowrap;
+        }
+
+        .finance-content {
+            width: 100%;
+        }
+
+        .finance-total {
+            font-weight: bold;
+        }
+    }
+}

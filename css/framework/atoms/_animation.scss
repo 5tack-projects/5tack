@@ -1,0 +1,289 @@
+.summon {
+  // opacity: 0;
+}
+
+%typewriter {
+  overflow: hidden; /* Ensures the content is not revealed until the animation */
+  border-right: .15em solid orange; /* The typwriter cursor */
+  // white-space: nowrap; /* Keeps the content on a single line */
+  margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+  letter-spacing: .15em; /* Adjust as needed */
+  animation:
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+}
+
+/* The typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange; }
+}
+
+%chatting {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(0,0,0,0.75); /* Cursor */
+    animation: chatting 1.0s steps(40, end), blink 1.0s step-end infinite;
+}
+
+@keyframes chatting {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50%      { border-color: rgba(0,0,0,0.75); }
+}
+
+/* KEYFRAMES */
+
+/* fade in */
+@-webkit-keyframes fadein {
+       from {opacity: 0;}
+       to {opacity: 1;}
+}
+
+/* fade in */
+@keyframes fadein {
+      from {opacity: 0;}
+      to {opacity: 1;}
+}
+
+/* collapse */
+@-webkit-keyframes collapse {
+       from {height: 0;}
+       to {height: auto;}
+}
+
+/* collapse */
+@keyframes collapse {
+      from {height: 0;}
+      to {height: auto;}
+}
+
+/* KEYFRAMES */
+
+
+
+
+/* Fading animation */
+.fadein,
+.bouncein,
+.bounceinup,
+.collapse {
+  -webkit-animation-duration: 1s;
+  animation-duration: 1s;
+  animation-fill-mode: forwards;
+}
+
+.fadein {
+  -webkit-animation-name: fadein;
+  animation-name: fadein;
+}
+
+.bouncein {
+  -webkit-animation-name: bouncein;
+  animation-name: bouncein;
+}
+
+.bounceinup {
+  -webkit-animation-name: bounceinup;
+  animation-name: bounceinup;
+}
+
+.collapse {
+  -webkit-animation-name: collapse;
+  animation-name: collapse;
+}
+
+
+/* FADE IN */
+@-webkit-keyframes fadein {
+  from {
+    opacity: .0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: .0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* BOUNCE IN */
+@-webkit-keyframes bouncein {
+  from {
+    opacity: .0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bouncein {
+  from {
+    opacity: .0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@-webkit-keyframes bounceinup {
+  from {
+    opacity: .0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceinup {
+  from {
+    opacity: .0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@-webkit-keyframes bouncein-l {
+  from {
+    opacity: .0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bouncein-l {
+  from {
+    opacity: .0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@-webkit-keyframes bouncein-r {
+  from {
+    opacity: .0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes bouncein-r {
+  from {
+    opacity: .0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* COLLAPSE */
+@-webkit-keyframes collapse {
+       from {
+         height: 0;
+       }
+       to {
+         height: 100%;
+       }
+}
+
+@keyframes collapse {
+      from {
+        height: 0;
+      }
+      to {
+        height: 100%;
+      }
+}
+
+
+/* Fading animation */
+.fade {
+  -webkit-animation-name: fade;
+  -webkit-animation-duration: 3.0s;
+  animation-name: fade;
+  animation-duration: 3.0s;
+  animation-fill-mode: forwards;
+}
+
+@-webkit-keyframes fade {
+  from {
+    opacity: .0}
+  to {opacity: 1}
+}
+
+@keyframes fade {
+  from {
+    opacity: .0}
+  to {opacity: 1}
+}
+
+/* Fading animation */
+.fadeOut {
+  -webkit-animation-name: fadeOut;
+  -webkit-animation-duration: 3.0s;
+  animation-name: fadeOut;
+  animation-duration: 3.0s;
+  animation-fill-mode: forwards;
+}
+
+@-webkit-keyframes fadeOut {
+  from {
+    opacity: 1}
+  to {opacity: 0}
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1}
+  to {opacity: 0}
+}
+
+.fade-1 {
+  -webkit-animation-name: fade;
+  -webkit-animation-duration: 1.0s;
+  animation-name: fade;
+  animation-duration: 1.0s;
+}
+
+
+
+/* On smaller screens, decrease text size */
+@media only screen and (max-width: 300px) {
+  .slider-text {font-size: 11px}
+}

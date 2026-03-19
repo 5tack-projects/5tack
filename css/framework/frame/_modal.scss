@@ -1,0 +1,229 @@
+section#modal {
+    // height: 0;
+    @extend %full-height;
+    @extend %bg-color-black-100;
+    
+    @extend .sticker;
+    position: fixed;
+    z-index: -1;
+    
+    @include screen-desktop {
+        top: $headerHeightDesktop;
+    }
+    @include screen-tablet {
+        top: $headerHeightTablet;
+    }
+    @include screen-mobile {
+        top: $headerHeightMobile;
+    }
+    
+    opacity: 0;
+    transition: 0.25s;
+    
+    &.active {
+        z-index: 10000;
+        opacity: 10000;
+    }
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// TESTING
+#modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.modal-overlay {
+    height: 100vh;
+    @extend %padding-frame;
+
+    position: absolute;
+    z-index: 10000;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    // background: rgba(0,0,0,.8);
+
+    transition: 0.5s;
+    overflow-y: hidden;
+
+    &::before {
+        @extend .sticker;
+        z-index: -1;
+
+        @extend %bg-color-black-500;
+        opacity: 0.9;
+
+        content: "";
+    }
+
+    ul {
+        // width: 100%;
+        width: auto;
+        margin-left: -40px;
+
+        display: flex;
+        justify-self: center;
+        flex-direction: column;
+        @extend %gap-eight;
+
+        li {
+            // @extend %padding-frame-eight;
+            padding: 0;
+            position: relative;
+
+            list-style-type: none;
+
+            display: flex;
+
+            transition: 0.5s;
+
+            &:hover {
+                // @extend %bg-shine-brand-primary;
+
+                a {
+                    &::before {
+                        // margin-right: 40px; // TEMP
+                    }
+                }
+            }
+
+            a {
+                width: 100%;
+                // @extend %padding-frame-quarter;
+
+                display: flex;
+                align-items: center;
+                @extend %gap;
+
+                font-weight: bold;
+                @extend %font-size-heading-one;
+                @extend %color-white-100;
+                white-space: nowrap;
+
+                transition: 0.5s;
+
+                &::before {
+                    // height: 100%;
+                    // @extend %padding-frame-eight;
+                    // aspect-ratio: 1;
+                    // margin-left: auto;
+
+                    @extend %fa;
+                    content: "\f054";
+                    @extend %color-brand-primary;
+
+                    // display: flex;
+                    // justify-content: center;
+                    // align-items: center;
+
+                    // @extend %bg-shine-black-100;
+                }
+            }
+        }
+    }
+
+    .wrapper {
+        @extend .frame;
+        height: auto;
+        max-height: 100%;
+        @extend %padding-frame-half;
+        
+        position: relative;
+        z-index: 1;
+        
+        @extend %bg-color-white-500;
+
+        &.menu {
+            background-color: transparent;
+        }
+        
+        
+        .modal-content {
+            @extend %no-scrollbar;
+            height: 100%;
+
+            overflow-y: scroll;
+
+            .content {
+                @extend %padding-frame-quarter;
+            }
+
+            section {
+                margin-top: 40px; // TEMP
+                padding: 0;
+
+                background-color: transparent;
+                .frame {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    &.chatbot {
+        .wrapper {
+            padding: 0;
+        }
+    }
+
+    // Hidden
+    z-index: -1;
+    visibility: hidden;
+    opacity: 0;
+
+    display: none;
+
+    &.hidden {
+        z-index: -1;
+        visibility: hidden;
+        opacity: 0;
+
+        display: none;
+    }
+
+    &.active {
+        z-index: 1000;
+        visibility: visible;
+        opacity: 1;
+
+        display: block;
+    }
+}
+
+.modal-close {
+    @extend %header-height-half;
+    aspect-ratio: 1;
+
+    position: absolute;
+    left: 50%;
+    bottom: -$headerHeightDesktopQuarter;
+    @include screen-mobile {
+        bottom: -$headerHeightMobileQuarter;
+    }
+    @include screen-tablet {
+        bottom: -$headerHeightTabletQuarter;
+    }
+    z-index: 1000;
+    font-size: 1.5rem;
+    
+    @extend %color-white-100;
+    @extend %bg-color-black-100;
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+body.modal-open {
+    overflow: hidden;
+}

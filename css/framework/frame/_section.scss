@@ -1,0 +1,32 @@
+section {
+    @extend %bg-color-white-500;
+
+    @include screen-desktop {
+        padding: $headerHeightDesktop 0;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTablet $headerHeightTabletHalf;
+    }
+    @include screen-mobile {
+        padding: $headerHeightMobile $headerHeightMobileHalf;
+    }
+
+    position: relative;
+
+    &:nth-child(2n) {
+        @extend %bg-color-white-700;
+    }
+
+    .frame {
+        position: relative;
+        z-index: 200;
+    }
+
+    &.crm {
+        // padding: 0;
+
+        .frame {
+            
+        }
+    }
+}

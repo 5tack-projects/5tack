@@ -1,0 +1,23 @@
+ul {
+    margin-left: -20px;
+
+    li {
+        list-style-type: square;
+
+        @include screen-mobile {
+            margin-bottom: $headerHeightMobileEight;
+        }
+        @include screen-tablet {
+            margin-bottom: $headerHeightTabletEight;
+        }
+        @include screen-desktop {
+            margin-bottom: $headerHeightDesktopEight;
+        }
+
+        &.pre-icon {
+            &:before {
+                // @extend .margin-right-8;
+            }
+        }
+    }
+}

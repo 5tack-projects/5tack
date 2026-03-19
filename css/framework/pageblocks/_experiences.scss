@@ -1,0 +1,16 @@
+section.experiences { background-color: red;
+    .frame {
+        .grid-container {
+            @extend .grid-3-2-1;
+
+            .grid {
+                @extend %gap;
+                // @extend %bg-border-color-gray-100;
+            }
+        }
+    }
+}
+
+section.experiences {
+    background-color: yellow;
+}

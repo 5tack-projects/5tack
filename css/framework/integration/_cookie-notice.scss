@@ -1,0 +1,63 @@
+div#cookie-notice {
+    // @extend .padding-20;
+
+    width: 420px;
+    height: auto;
+
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+
+    background-color: transparent!important;
+
+    @include screen-mobile {
+        width: 100%;
+    }
+
+    .cookie-notice-container {
+        @extend .margin-20;
+        @extend .padding-20;
+
+        display: flex;
+        flex-direction: column;
+
+        background-color: gray;
+
+        #cn-notice-buttons {
+            @extend .margin-top-20;
+
+            a.cn-button {
+                @extend .margin-right-20;
+                @extend .padding-8;
+
+                display: inline-block;
+
+                @extend %color-white-100;
+                background-color: transparent!important;
+                @extend %color-white-100;
+                @extend %border-color-white-100;
+                border-width: 1px;
+                border-style: solid;
+
+                &:last-child {
+                    margin-right: 0;
+                }
+
+                &#cn-accept-cookie {
+                    @extend %bg-color-brand-primary;
+                }
+
+                &#cn-refuse-cookie {
+                    // background-color: red!important;
+                }
+
+                &#cn-more-info {
+                    // background-color: blue!important;
+                }
+
+
+            }
+        }
+    }
+}

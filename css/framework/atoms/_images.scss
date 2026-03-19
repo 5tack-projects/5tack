@@ -1,0 +1,68 @@
+img {
+    width: 100%;
+    height: auto;
+
+    @extend %bg-img;
+}
+
+%modal-img {
+    @extend .sticker;
+    @extend %color-white-100;
+    @extend %bg-border-color-black-100;
+    @extend %color-white-100;
+    @extend %font-size-heading-one;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-family: "FontAwesome";
+    content: "\f002";
+}
+
+%bg-img-cover,
+%bg-img-contain {
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+%bg-img-cover {
+    background-size: cover;
+}
+
+%bg-img {
+    background-repeat: no-repeat;
+    &.center {
+        background-position: center;
+    }
+    &.top {
+        background-position: top;
+    }
+    &.right {
+        background-position: right;
+    }
+    &.bottom {
+        background-position: bottom;
+    }
+    &.left {
+        background-position: left;
+    }
+    &.top-right {
+        background-position: top right;
+    }
+    &.bottom-right {
+        background-position: bottom right;
+    }
+    &.bottom-left {
+        background-position: bottom left;
+    }
+    &.top-left {
+        background-position: top left;
+    }
+    &.cover {
+        background-size: cover;
+    }
+    &.contain {
+        background-size: contain;
+    }
+}

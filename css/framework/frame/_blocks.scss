@@ -1,0 +1,101 @@
+.block-full {
+    &.slider {
+        display: flex;
+
+        .content {
+            @include screen-desktop {
+                gap: $headerHeightDesktopQuarter;
+            }
+            @include screen-tablet {
+                gap: $headerHeightTabletQuarter;
+            }
+            @include screen-mobile {
+                gap: $headerHeightMobileQuarter;
+            }
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            p {
+                margin: 0;
+            }
+        }
+
+        .prev, 
+        .next {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            
+            button {
+                @extend %color-gray-500;
+                display: flex;
+                align-items: center;
+
+                @include screen-desktop {
+                    gap: $headerHeightDesktopEight;
+                }
+                @include screen-tablet {
+                    gap: $headerHeightTabletEight;
+                }
+                @include screen-mobile {
+                    gap: $headerHeightMobileEight;
+                }
+            }
+        }
+    }
+
+    &.buttons {
+        @include screen-desktop {
+            margin-top: $headerHeightDesktopQuarter;
+        }
+        @include screen-tablet {
+            margin-top: $headerHeightTabletQuarter;
+        }
+        @include screen-mobile {
+            margin-top: $headerHeightMobileQuarter;
+        }
+
+        @extend %gap-eight;
+
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        // text-align: center;
+        flex-wrap: wrap;
+
+        .btn {
+            width: auto;
+            margin-left: 0;
+        }
+    }
+
+    &.tabs {
+        .wrapper{
+            display: inline-flex;
+            flex-direction: row;
+            gap: 0;
+            
+            @extend %bg-shine-gray-100;
+        }
+    }
+
+    &.tags {
+        display: flex;
+        @extend %gap;
+
+        .tag {
+            @extend %font-size-small;
+            @extend %color-gray-900;
+
+            // display: flex;
+            // @extend %gap-eight;
+
+            i {
+                @extend %font-size-small;
+            }
+        }
+    }
+}

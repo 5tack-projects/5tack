@@ -1,0 +1,13 @@
+a.wp-element-button {
+    @extend .btn;
+}
+
+.is-layout-flex {
+    &.usp-blocks {
+        .is-layout-flow.wp-block-column {
+            // background-color: red;
+            @extend .padding-12;
+            @extend .box-shadow;
+        }
+    }
+}

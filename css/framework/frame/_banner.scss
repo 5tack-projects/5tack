@@ -1,0 +1,36 @@
+section.banner {
+    @include screen-mobile {
+        min-height: 320px;
+    }
+    @include screen-tablet {
+        min-height: 420px;
+    }
+    @include screen-desktop {
+        min-height: 480px;
+    }
+
+    background-color: rgba(0, 0, 0, 0.1);
+
+    &::before {
+        @extend .overlay-black;
+        z-index: 100;
+
+        content: "";
+    }
+
+    .frame {
+        height: 100%;
+
+        display: flex;
+        justify-content: center;
+        flex-direction: column; 
+
+        * {
+            z-index: 200;
+        }
+
+        span.subtitle {
+            @extend %color-white-100;
+        }
+    }
+}

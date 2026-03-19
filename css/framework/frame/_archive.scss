@@ -1,0 +1,27 @@
+section.archive {
+    .grid-container {
+        @extend .grid-4-2-1;
+    }
+
+    &.blogs {
+        .grid-container {
+            @extend .grid-4-2-1;
+        }
+    }
+
+    .block-full {
+        &.buttons {
+            a.btn {
+                &.secondary {
+                    @extend %color-black-100;
+                    @extend %border-color-black-100;
+                    @extend %font-size-small;
+
+                    &::first-letter {
+                        text-transform: uppercase;
+                    }
+                }
+            }
+        }
+    }
+}

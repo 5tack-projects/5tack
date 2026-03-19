@@ -1,0 +1,54 @@
+section.usp-cards {
+    .frame {
+        .grid-container {
+            @extend .grid-3-3-1;
+
+            .grid {
+                align-items: flex-start;
+
+                .intro-title {
+                    i.fa {
+                        @extend %font-size-heading-one;
+                        // @extend %color-brand-primary;
+    
+                        // @include screen-desktop {
+                        //     margin-bottom: $headerHeightDesktopQuarter;
+                        // }
+                        // @include screen-tablet {
+                        //     margin-bottom: $headerHeightTabletQuarter;
+                        // }
+                        // @include screen-mobile {
+                        //     margin-bottom: $headerHeightMobileQuarter;
+                        // }
+                    }
+                }
+
+
+                a.btn,
+                button.btn {
+                    // align-self: flex-start;
+                    &.primary {
+                        // @extend %color-gray-500;
+                        // @extend %bg-border-color-gray-300;
+                        @extend %color-white-100;
+                        @extend %bg-color-black-100;
+                        @extend %border-color-black-100;
+                    }
+                }
+            }
+        }
+    }
+
+    &.no-card {
+        .frame {
+            .grid-container {
+                .card {
+                    padding: 0;
+
+                    box-shadow: none;
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+table {
+    tr {
+        &.heading {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        td {
+            border-width: 0!important;
+            border-style: none;
+
+            button {
+                background-color: transparent;
+            }
+
+            &.content {
+                .title {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+}

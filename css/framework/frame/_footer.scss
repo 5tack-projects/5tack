@@ -1,0 +1,181 @@
+footer {
+    // @extend .padding-top-bottom-24;
+    @extend %bg-color-gray-100;
+
+    @include screen-desktop {
+        padding: $headerHeightDesktop 0;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTablet;
+    }
+    @include screen-mobile {
+        padding: $headerHeightMobile;
+    }
+
+    margin-top: auto;
+
+    * {
+        // @extend %color-white-500;
+        @extend %font-size-small;
+    }
+
+    h4 {
+        @extend %font-size-normal;
+    }
+
+    ul {
+        li {
+            margin-left: -20px;
+            list-style-type: none;
+
+            display: flex;
+
+            &.whatsapp {
+                .wrapper {
+                    a.btn.primary {
+                        // @extend %bg-border-brand-primary;
+                    }
+                }
+            }
+            &.email {
+                .wrapper {
+                    a.btn {
+                        // @extend %bg-border-color-black-100;
+                        @extend %border-color-black-100;
+                    }
+                }
+            }
+        }
+
+        li, 
+        li a {
+            @extend %color-black-900;
+        }
+    }
+
+    .frame {
+        .grid-container {
+            @extend .grid-4-2-1;
+
+            .grid {
+                // @extend .padding-12;
+                // background-color: white;
+
+                h4 {
+                    @extend %color-black-500;
+
+                    margin: 0;
+                }
+
+                a.btn {
+                    &.primary {
+                        // @extend %color-black-500;
+                        @extend %bg-color-black-100;
+                        @extend %border-color-black-100;
+
+                        &:hover {
+                            @extend %color-black-100;
+                        }
+                    }
+                }
+
+                &.form { 
+                    padding: 0;
+
+                    form {
+                        @extend %margin-top-frame-quarter;
+
+                        label {
+                            @extend %color-black-100;
+                        }
+
+                        input,
+                        textarea {
+                            @extend %bg-color-white-700;
+                        }
+
+                        button.btn.primary {
+                            // @extend %bg-border-black-100;
+                            @extend %color-black-100;
+                            background-color: transparent;
+                            @extend %border-color-black-100;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .footer-tail {
+        .frame {
+            display: flex;
+            
+            ul {
+                margin-left: -20px;
+                display: flex;
+                flex-direction: row;
+
+                * {
+                    @extend .font-size-small;
+                }
+
+                @include screen-mobile {
+                    flex-direction: column;
+                }
+
+                li {
+                    // @extend .padding-right-20;
+                    @extend .padding-bottom-20;
+
+                    @include screen-mobile {
+                        padding-right: 0;
+
+                        // &:nth-child() {
+                        //     padding-bottom: 0;
+                        // }
+                    }
+                    @include screen-tablet {
+                        padding-right: $headerHeightTabletHalf;
+                        padding-bottom: 0;
+                    }
+                    @include screen-desktop {
+                        padding-right: $headerHeightDesktopHalf;
+                        padding-bottom: 0;
+                    }
+
+                    i.fa {
+                        @include screen-tablet {
+                            margin-right: $headerHeightTabletEight;
+                        }
+                        @include screen-desktop {
+                            margin-right: $headerHeightDesktopEight;
+                        }
+                    }
+                }
+            }
+        }
+
+        ul.tail {
+            li {
+                &.copyright {
+                    &::before {
+                        margin-right: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+div.get-footer {
+    hr {
+        height: 0;
+        display: mone!important;
+    }
+
+    div#footer {
+        p {
+            display: none;
+        }
+    }
+}

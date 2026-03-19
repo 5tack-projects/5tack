@@ -1,0 +1,62 @@
+@mixin default-framework {
+    // colors
+    @each $color-name, $color-code in $colors {
+        @each $shade, $value in $color-code {
+            %color-#{$color-name}-#{$shade} {
+                color: $value;
+                }
+            %bg-color-#{$color-name}-#{$shade} {
+                background-color: $value;
+            }
+            %border-#{$color-name}-#{$shade} {
+                border-color: $value;
+            }
+            %bg-border-color-#{$color-name}-#{$shade} {
+                border: 1px $value solid;
+                background-color: transparentize($color: $value, $amount: 0.9);
+            }
+            %border-color-#{$color-name}-#{$shade} {
+                border: 1px $value solid;
+            }
+
+            // Deco
+            %bg-shine-#{$color-name}-#{$shade} {
+                background: linear-gradient(
+                    120deg, rgba(0, 0, 0, 0.0),
+                    transparentize($color: $value, $amount: 0) 30% 20%,
+                    rgba(0, 0, 0, 0)
+                );
+            }
+        }
+    }
+    
+}
+
+%color-scheme-black {
+    @extend %bg-color-black-100;
+
+    &:nth-child(2n) {
+        @extend %bg-color-gray-900;
+    }
+
+    .frame {
+        .grid-container {
+            .grid {
+                &.img {
+                    @extend %bg-border-color-black-500;
+                }
+                &.content {
+                    @extend %bg-border-color-gray-500;
+
+                    h3 {
+                        @extend %color-white-100;
+                    }
+
+                    p {
+                        @extend %color-gray-300;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,71 @@
+%pattern-blueprint {
+    --bg: transparant;          /* blueprint blauw */
+    --line: rgba(255,255,255,.05);   /* dunne lijnen */
+    --lineBold: rgba(255,255,255,.1);/* dikke lijnen */
+    --big: #{ $screenDesktopMin / 12 };
+    --small: #{ ($screenDesktopMin / 12) / 5 };
+    --thin: 1px;            /* lijn-dikte klein */
+    --bold: 2px;            /* lijn-dikte groot */
+
+    background-color: var(--bg);
+
+    background-image:
+        linear-gradient(to bottom, var(--lineBold) 0 var(--bold), transparent var(--bold)), /* dikke horizontale lijnen */
+        linear-gradient(to right,  var(--lineBold) 0 var(--bold), transparent var(--bold)), /* dikke verticale lijnen */
+        linear-gradient(to bottom, var(--line) 0 var(--thin), transparent var(--thin)), /* dunne horizontale lijnen */
+        linear-gradient(to right,  var(--line) 0 var(--thin), transparent var(--thin)); /* dunne verticale lijnen */
+
+    /* per laag de herhaling instellen */
+    background-size:
+        var(--big) var(--big),
+        var(--big) var(--big),
+        var(--small) var(--small),
+        var(--small) var(--small)
+    ;
+
+    background-position:
+        //Left 
+        // 0 0,
+        // 0 0,
+        // 0 0,
+        // 0 0;
+
+        // Center
+        calc(var(--big) / 2) calc(var(--big) / 2),
+        calc(var(--big) / 2) calc(var(--big) / 2),
+        calc(var(--small) / 2) calc(var(--small) / 2),
+        calc(var(--small) / 2) calc(var(--small) / 2);
+}
+
+
+// WIP
+// %pattern-blueprint {
+//     --bg: transparent;
+//     --line: rgba(255,255,255,.12);
+//     --lineBold: rgba(255,255,255,.22);
+//     --thin: 1px;
+//     --bold: 2px;
+//     --big: 100px;
+//     --small: 20px;
+
+//   background-color: var(--bg);
+
+//   background-image:
+//     linear-gradient(to bottom, var(--lineBold) 0 var(--bold), transparent var(--bold)),
+//     linear-gradient(to right,  var(--lineBold) 0 var(--bold), transparent var(--bold)),
+//     linear-gradient(to bottom, var(--line) 0 var(--thin), transparent var(--thin)),
+//     linear-gradient(to right,  var(--line) 0 var(--thin), transparent var(--thin));
+
+//   background-size:
+//     var(--big) var(--big),
+//     var(--big) var(--big),
+//     var(--small) var(--small),
+//     var(--small) var(--small);
+
+//   /* center start (jouw keuze) */
+//   background-position:
+//     calc(var(--big) / 2) 0,
+//     calc(var(--big) / 2) 0,
+//     calc(var(--small) / 2) 0,
+//     calc(var(--small) / 2) 0;
+// }

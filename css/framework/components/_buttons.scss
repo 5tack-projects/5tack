@@ -1,0 +1,266 @@
+.btn {
+    @extend .margin-right-12;
+    // @extend .padding-12;
+    @extend %border-color-brand-primary;
+
+    border-width: 1px;
+    border-style: solid;
+
+    &:last-child {
+        margin-right: 0;
+    }
+
+    display: inline-block;
+    transition: 0.25s;
+
+    @include screen-mobile {
+        // width: 100%;
+        // margin-bottom: $headerHeightMobileQuarter; 
+        padding: $headerHeightMobileEight;
+
+        // text-align: center;
+
+        &:last-child {
+            // margin-bottom: 0;
+        }
+    }
+
+    @include screen-tablet {
+        padding: $headerHeightTabletEight;
+    }
+
+    @include screen-desktop {
+        padding: $headerHeightDesktopEight;
+    }
+
+    &.primary {
+        @extend %btn-primary;
+    }
+
+    &.secondary {
+        @extend %btn-secondary;
+    }
+
+    &.tertiary {
+        @extend %btn-tertiary;
+    }
+
+    &.cta {
+        @extend %btn-cta;
+    }
+
+    &:disabled {
+        @extend %disabled;
+    }
+
+    &.no-button {
+        @extend %no-button;
+    }
+
+    &.tab{
+        @extend %btn-tab;
+    }
+
+    %icon {
+        @extend %gap-eight;
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
+        justify-content: center;
+
+        @extend %fa;
+
+        &::after {
+            margin-left: 0;
+            padding: 0;
+        }
+    }
+
+    %icon-after {
+        &::after {
+            margin-left: auto;
+            padding-left: 10px;
+
+            @extend %fa;
+        }
+    }
+
+    &.whatsapp {
+        @extend %icon; 
+        &::after {
+            content: "\f075";
+        }
+    }
+
+    &.email {
+        @extend %icon;
+        &::after {
+            content: "\f1d8";
+        }
+    }
+
+    &.coffee {
+        @extend %icon;
+        &::after {
+            content: "\f0f4";
+        }
+    }
+
+    &.redo {
+        &::after {
+            content: "\f01e";
+        }
+    }
+
+    &.robot {
+        @extend %icon;
+        &::after {
+            content: "\f544";
+        }
+    }
+
+    &.home {
+        @extend %icon;
+        &::after {
+            content: "\f015";
+        }
+    }
+
+    &.back {
+        @extend %icon;
+        &::after {
+            content: "\f060";
+        }
+    }
+
+    &.reset {
+        @extend %icon;
+        &::after {
+            content: "\f01e";
+        }
+    }
+
+    &.check {
+        @extend %icon;
+        &::after {
+            content: "\f0c8";
+        }
+    }
+
+    &.checked {
+        @extend %icon;
+        &::after {
+            content: "\f14a";
+        }
+    }
+}
+
+button {
+    &.no-button {
+        @extend %no-button;
+    }
+}
+
+%no-button {
+    padding: 0;
+    border-width: 0;
+
+    background-color: transparent;
+
+    text-align: left;
+
+    display: flex;
+    gap: 5px;
+}
+
+%btn-primary {
+    @extend %color-white-500;
+    @extend %bg-color-brand-primary;
+    @extend %border-color-brand-primary;
+
+    @extend %icon-after;
+
+    &:hover {
+        @extend %color-brand-primary;
+
+        background-color: transparent;
+    }
+}
+
+%btn-secondary {  
+    @extend %color-brand-primary;
+
+    @extend %icon-after;
+
+    &:hover {
+        @extend %bg-color-white-100;
+    }
+}
+
+%btn-tertiary {
+    padding-left: 0;
+    
+    position: relative;
+
+    border-width: 0;
+
+    &::before {
+        // @extend .bracket-l;
+        
+        // border-color: $color-gray-dark;
+        // @extend %border-color-gray-500;
+        // content: "";
+        display: none;
+    }
+}
+
+%btn-cta {
+    width: 100%;
+
+    position: relative;
+    z-index: 200;
+
+    @extend %color-white-100;
+    @extend %bg-shine-brand-primary;
+    // @extend %bg-border-color-brand-100;
+    
+    &:before {
+        // @extend %bg-color-black-100;
+        // @extend .sticker;
+        // z-index: -1;
+
+        // content: "";
+    }
+}
+
+%btn-tab {
+    margin: 0;
+
+    border-width: 0;
+    border-left-width: 2px;
+
+    @extend %color-gray-900;
+    // @extend %bg-color-gray-100;
+    @extend %border-color-gray-300;
+
+    display: flex;
+    @extend %gap-eight;
+
+    .count {
+        padding: 2px;
+        @extend %bg-color-gray-500;
+    }
+
+    &:hover,
+    &:active {
+        @extend %bg-color-white-100;
+    }
+}
+
+%disabled {
+    @extend %color-gray-100;
+    @extend %bg-color-gray-500;
+    @extend %border-color-gray-500;
+
+    opacity: 0.4;
+}

@@ -1,0 +1,81 @@
+section.cta {
+    @extend %bg-img-cover;
+
+    &::before {
+        @extend .sticker;
+        @extend %bg-color-black-900;
+
+        z-index: 101;
+
+        opacity: 0.6;
+        content: "";
+    }
+    .frame {
+        @extend %color-white-100;
+
+        .grid-container {
+            @extend .grid-3-3-1; 
+
+            align-items: flex-start;
+
+            .grid {
+                @extend %color-white-100;
+                @include screen-desktop {
+                    padding: $headerHeightDesktopQuarter;
+                }
+                @include screen-tablet {
+                    padding: $headerHeightTabletQuarter;
+                }
+                @include screen-mobile {
+                    padding: $headerHeightMobileQuarter;
+                }
+
+                // background-color: transparentize($color: #ffffff, $amount: 0.9);
+
+                h3 {
+                    @extend %color-white-300;
+                }
+
+                p {
+                    @extend %color-white-100;
+                }
+
+                a.btn,
+                button {
+                    @extend %border-color-black-100;
+                    @extend %bg-color-black-100;
+                }
+
+                i.fa {
+                    @extend %color-brand-primary;
+                    @extend %font-size-heading-two;
+                }
+                h3 {
+                    @extend %color-white-100;
+                }
+                p {
+                    @extend %color-white-100;
+                }
+                &.form {
+                    @extend %bg-color-white-500;
+                    @extend %color-gray-900;
+
+                    h3 {
+                        @extend %color-black-100;
+                    }
+                }
+
+                &.whatsapp {
+                    a.btn {
+                        @extend %bg-border-color-brand-primary;
+                    }
+                }
+                &.email {
+                    a.btn {
+                        @extend %bg-border-color-white-100;
+                    }
+                }
+            }
+        }
+    }
+}

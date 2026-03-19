@@ -1,0 +1,26 @@
+section.text-img {
+    .frame {
+        .grid-container {
+            @extend .grid-2-2-1;
+
+            .grid {
+                &.img {
+                    width: 100%;
+                    aspect-ratio: 290 / 210;
+
+                    background-color: silver;
+                }
+            }
+        }
+    }
+    
+    &:nth-child(2n) { 
+        .grid-container {
+            .grid {
+                &.img {
+                    order: -1;
+                }
+            }
+        }
+    }
+}

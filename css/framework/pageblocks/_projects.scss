@@ -1,0 +1,33 @@
+section.projects {
+    .frame {
+        // width: 100%;
+
+        // @include screen-desktop {
+        //     padding: 0 $headerHeightDesktop;
+        // }
+        // @include screen-tablet {
+        //     padding: 0;
+        // }
+        // @include screen-mobile {
+        //     padding: 0;
+        // }
+
+        .grid-container {
+            // @extend .grid-4-2-2;
+
+            .card {
+                .img {
+                    @extend %bg-color-black-900;
+
+                    aspect-ratio: 1;
+
+                    .btn {
+                        @extend %color-white-100;
+
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

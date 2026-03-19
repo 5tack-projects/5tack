@@ -1,0 +1,108 @@
+.sticker {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    &.login {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+
+    @include screen-desktop {
+        gap: $headerHeightDesktopEight;
+    }
+    @include screen-tablet {
+        gap: $headerHeightTabletEight;
+    }
+    @include screen-mobile {
+        gap: $headerHeightMobileEight;
+    }
+}
+
+.overlay-black {
+    @extend .sticker;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.box-shadow {
+    box-shadow: 0px 1px 10px rgba(12, 44, 48, 0.1);
+}
+
+// Ellipsis 
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+}
+
+.ellipsis-1 {
+    @extend .ellipsis;
+    -webkit-line-clamp: 1;
+}
+
+.ellipsis-2 {
+    @extend .ellipsis;
+    -webkit-line-clamp: 2;
+}
+
+.ellipsis-3 {
+    @extend .ellipsis;
+    -webkit-line-clamp: 3;
+}
+
+// Line clamp
+%line-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+%line-clamp-1 {
+    @extend %line-clamp;
+    -webkit-line-clamp: 1;
+}
+
+%line-clamp-2 {
+    @extend %line-clamp;
+    -webkit-line-clamp: 2;
+}
+
+%line-clamp-3 {
+    @extend %line-clamp;
+    -webkit-line-clamp: 3;
+}
+
+.bg-img-cover {
+    background-size: cover!important;
+    background-repeat: no-repeat!important;
+    background-position: center!important;
+}
+
+%bg-img-cover {
+    background-size: cover;
+}
+
+%no-scrollbar {
+  overflow-y: auto;
+
+  // Firefox
+  scrollbar-width: none;
+
+  // IE / legacy Edge
+  -ms-overflow-style: none;
+
+  // WebKit (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

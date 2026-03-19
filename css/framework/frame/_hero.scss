@@ -1,0 +1,70 @@
+section.hero {
+    @extend %bg-color-gray-100;
+    @include screen-desktop {
+        padding: $headerHeightDesktop 0;
+    }
+    @include screen-tablet {
+        padding: $headerHeightTablet 0;
+    }
+    @include screen-mobile {
+        padding: $headerHeightMobile $headerHeightMobileHalf;
+    }
+
+    &::before {
+        @extend .sticker;
+
+        z-index: 101;
+
+        content: "";
+        opacity: 1.4;
+    }
+
+    .grid-container {
+        @extend .grid-2-2-1;
+        .grid {
+            &.content {
+                .text {
+                    p {
+                        color: inherit;
+                        font-size: inherit;
+                    }
+                }
+
+                .general-info {
+                    display: flex;
+                    flex-direction: column;
+                    @extend %gap-eight;
+
+                    span{
+                        i {
+                            @extend %width-frame-half;
+                        }
+                    }
+                }
+
+                a.btn {
+                    // &.primary {
+                    //     @extend %bg-border-color-brand-primary;
+                    // }
+                    &.secondary {
+                        @extend %color-gray-900;
+                        @extend %border-color-gray-900;
+                    }
+                }
+            }
+
+            &.img {
+                @extend %bg-img;
+                @include screen-mobile {
+                    order: -1;
+                }
+            }
+        }
+    }
+
+    .sticker {
+        &.bg-img {
+            @extend %bg-img;
+        }
+    }
+}
